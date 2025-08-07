@@ -1,0 +1,12 @@
+langchain-openai==0.3.16
+langchain==0.3.25
+langchain-mcp-adapters==0.0.11
+fastapi==0.115.12
+grandalf==0.8
+streamlit==1.45.1
+uvicorn==0.27.1
+langgraph==0.6.2
+langfuse==3.2.1
+langfuse-mcp==0.1.6
+PyGithub==2.1.1
+python-dotenv==1.0.0

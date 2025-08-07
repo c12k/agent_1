@@ -1,0 +1,28 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    uvicorn \
+    langgraph==0.6.2 \
+    langchain-openai==0.3.16 \
+    langchain==0.3.25 \
+    langfuse==3.2.1 \
+    langfuse-mcp==0.1.6 \
+    langchain-mcp-adapters==0.0.11 \
+    fastapi==0.115.12
+
+# Copy application code
+COPY api.py .
+
+# Expose port
+EXPOSE 3002
+
+# Run the API server
+CMD ["python", "api.py"] 

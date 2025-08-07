@@ -1,0 +1,45 @@
+services:
+  mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: mcp-server
+    ports:
+      - "3001:3001"
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - .:/app
+
+  api-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: api-server
+    ports:
+      - "3002:3002"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - LLM_URL=http://host.docker.internal:11434
+      - MCP_SERVER_URL=http://mcp-server:3001
+    volumes:
+      - .:/app
+    depends_on:
+      - mcp-server
+
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    container_name: streamlit-app
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+      - API_SERVER_URL=http://api-server:3002
+    volumes:
+      - .:/app
+    depends_on:
+      - api-server

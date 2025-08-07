@@ -1,0 +1,23 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+RUN pip install --no-cache-dir \
+    langchain-mcp-adapters==0.0.11 \
+    PyGithub \
+    python-dotenv
+
+# Copy application code
+COPY mcp_server.py .
+
+# Expose port
+EXPOSE 3001
+
+# Run the MCP server
+CMD ["python", "mcp_server.py"] 
